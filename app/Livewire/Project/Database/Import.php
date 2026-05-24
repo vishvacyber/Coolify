@@ -16,7 +16,6 @@ use App\Models\StandalonePostgresql;
 use App\Models\StandaloneRedis;
 use App\Support\ValidationPatterns;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
@@ -201,15 +200,9 @@ class Import extends Component
         return Server::ownedByCurrentTeam()->find($this->serverId);
     }
 
-    public function getListeners()
-    {
-        $userId = Auth::id();
-
-        return [
-            "echo-private:user.{$userId},DatabaseStatusChanged" => '$refresh',
-            'slideOverClosed' => 'resetActivityId',
-        ];
-    }
+    protected $listeners = [
+        'slideOverClosed' => 'resetActivityId',
+    ];
 
     public function resetActivityId()
     {
